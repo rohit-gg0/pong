@@ -11,6 +11,7 @@ private:
     float ball_rad;
     float ball_vx;
     float ball_vy;
+    float vy_factor;
 
     int score_p1;
     int score_p2;
@@ -97,6 +98,7 @@ game::game(sf::RenderWindow& window)
     ball_rad = 10.f;
     ball_vx = 1.f;
     ball_vy = 1.f;
+    vy_factor = 1.f;
     ball.setRadius(ball_rad);
     ball.setFillColor(sf::Color(109,156,110));
     ball.setPosition({0.f,0.f});
@@ -239,6 +241,9 @@ bool game::reset()
     score1.setString(tostr(score_p1));
     score2.setString(tostr(score_p2));
     ball_vx = 1.f;
+    //vy_factor+=0.5f;          //uncomment for a little twist;
+    //ball_vy = vy_factor;
+    //player_speed++;
 
     return false;
 }
